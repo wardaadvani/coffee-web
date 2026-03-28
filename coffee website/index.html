@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bean Scene - Coffee</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Clicker+Script&family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary: #f9c06a;
+            --primary-hover: #e8a94b;
+            --text-dark: #33251e;
+            --text-light: #665b55;
+            --bg-light: #fff9f0;
+            --bg-card: #fff7eb;
+            --footer-bg: #2d1808;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-dark);
+        }
+
+        .script-font {
+            font-family: 'Clicker Script', cursive;
+        }
+
+        .btn-custom {
+            background-color: var(--primary);
+            color: var(--text-dark);
+            font-weight: 500;
+            border-radius: 30px;
+            padding: 10px 25px;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            background-color: var(--primary-hover);
+            color: var(--text-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Navbar */
+        .navbar {
+            padding: 20px 0;
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+        }
+        .navbar-brand {
+            font-family: 'Clicker Script', cursive;
+            font-size: 2.5rem;
+            color: white !important;
+        }
+        .nav-link {
+            color: white !important;
+            font-weight: 400;
+            margin: 0 15px;
+        }
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            height: 100vh;
+            min-height: 800px;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+        .hero h2 {
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            font-weight: 300;
+            font-size: 1.5rem;
+            margin-bottom: -15px;
+        }
+        .hero h1 {
+            color: white;
+            font-size: 8rem;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            max-width: 500px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* Discover */
+        .section-padding {
+            padding: 100px 0;
+        }
+        .discover-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        /* Menu */
+        .menu-subtitle {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .menu-card {
+            background-color: var(--bg-card);
+            border: none;
+            border-radius: 0;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .menu-card:hover {
+            transform: translateY(-10px);
+        }
+        .menu-card img {
+            width: 100%;
+            border-radius: 0;
+            margin-bottom: 15px;
+            height: 200px;
+            object-fit: cover;
+        }
+        .menu-card h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .menu-card .specs {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        .menu-card .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        /* Different */
+        .why-us {
+            background-color: var(--bg-light);
+        }
+        .feature-card {
+            background-color: var(--bg-card);
+            padding: 40px 20px;
+            text-align: center;
+            border: 1px solid #f2e2cf;
+            height: 100%;
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+        .feature-card h5 {
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .bottom-tagline {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .bottom-tagline h3 {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* Banner */
+        .promo-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=2000') center/cover;
+            padding: 120px 0;
+            color: white;
+            position: relative;
+        }
+        .promo-banner h2 {
+            color: white;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* Testimonial */
+        .testimonial-box {
+            background-color: var(--bg-card);
+            padding: 60px;
+            position: relative;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .quote-icon {
+            font-size: 5rem;
+            color: var(--text-dark);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            opacity: 0.1;
+        }
+        .testimonial-text {
+            font-weight: 500;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        .author-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .author-box h5 {
+            margin-bottom: 0;
+            font-weight: 700;
+        }
+        .author-box p {
+            font-size: 0.9rem;
+        }
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 5px;
+            object-fit: cover;
+            margin-top: 15px;
+        }
+        .nav-arrow {
+            background-color: var(--primary);
+            width: 50px;
+            height: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background-color 0.3s;
+        }
+        .nav-arrow:hover { background-color: var(--primary-hover); }
+        .nav-arrow.left { left: -25px; }
+        .nav-arrow.right { right: -25px; }
+
+        /* Subscribe */
+        .subscribe-section {
+            background: linear-gradient(rgba(45, 24, 8, 0.8), rgba(45, 24, 8, 0.8)), url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&q=80&w=2000') center/cover;
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+        }
+        .subscribe-section h2 {
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .search-box {
+            display: flex;
+            max-width: 600px;
+            margin: 40px auto 0;
+            background: white;
+            padding: 5px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .search-box input {
+            border: none;
+            padding: 15px 25px;
+            width: 100%;
+            border-radius: 50px;
+            outline: none;
+        }
+        .search-box button {
+            border-radius: 50px;
+            padding: 0 40px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: white;
+            padding: 80px 0 30px;
+            position: relative;
+        }
+        footer h3.brand {
+            font-family: 'Clicker Script', cursive;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+        footer h5 {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 25px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.2rem;
+        }
+        footer ul {
+            list-style: none;
+            padding: 0;
+        }
+        footer ul li {
+            margin-bottom: 15px;
+        }
+        footer ul li a {
+            color: #d1d1d1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        footer ul li a:hover {
+            color: var(--primary);
+        }
+        .social-links a {
+            color: white;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+        .social-links a:hover { color: var(--primary); }
+
+        /* Responsive Design */
+        @media (max-width: 991px) {
+            .hero h1 { font-size: 5rem; }
+            .discover-title { font-size: 2.5rem; }
+            .promo-banner h2 { font-size: 2.5rem; }
+            .hero { min-height: 60vh; padding-top: 80px; text-align: center; }
+            .hero p { margin: 0 auto 30px auto; }
+            .navbar { background-color: rgba(45, 24, 8, 0.95); padding: 10px 0; }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 4rem; }
+            .hero h2 { font-size: 1.2rem; }
+            .discover-title { font-size: 2rem; }
+            .promo-banner h2 { font-size: 2rem; }
+            .section-padding { padding: 60px 0; }
+            .testimonial-box { padding: 40px 20px; }
+            .nav-arrow { display: none; }
+            footer h3.brand { font-size: 2.5rem; }
+            .subscribe-section h2 { font-size: 2rem; }
+            .search-box { flex-direction: column; border-radius: 0; background: transparent; box-shadow: none; margin-top: 20px;}
+            .search-box input { border-radius: 50px; margin-bottom: 10px; padding: 15px; background: white; }
+            .search-box button { width: 100%; padding: 15px; }
+            .quote-icon { font-size: 3rem; left: 15px; top: 10px; }
+            .promo-banner p { max-width: 100% !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-4" style="z-index: 1055;">
+        <div id="cartToast" class="toast text-white border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage" style="font-size: 1.1rem; padding: 15px;">
+                    Added to cart successfully
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg mt-3">
+        <div class="container">
+            <a class="navbar-brand" href="#">Bean Scene</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact Us</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="#" class="nav-link me-4">Sign In</a>
+                    <button class="btn btn-custom">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2>We've got your morning covered with</h2>
+                    <h1 class="script-font">Coffee</h1>
+                    <p>It is best to start your day with a cup of coffee. Discover the best flavours coffee you will ever have. We provide the best for our customers.</p>
+                    <button class="btn btn-custom order-btn" data-item="Morning Blend" data-price="5.50">Order Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discover Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 pe-lg-5 text-center text-lg-start">
+                    <h2 class="discover-title">Discover the best coffee</h2>
+                    <p class="mb-4">Bean Scene is a coffee shop that provides you with quality coffee that helps boost your productivity and helps build your mood. Having a cup of coffee is good, but having a cup of real coffee is greater. There is no doubt that you will enjoy this coffee more than others you have ever tasted.</p>
+                    <button class="btn btn-custom">Learn More</button>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0 text-center">
+                    <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&q=80&w=600" alt="Coffee Cup" class="img-fluid rounded-circle shadow-lg" style="border: 20px solid white; max-width: 80%;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section-padding pt-0">
+        <div class="container">
+            <h2 class="text-center discover-title mb-3">Enjoy a new blend of coffee style</h2>
+            <p class="menu-subtitle">Explore all flavours of coffee with us. There is always a new cup worth experiencing</p>
+            
+            <div class="row g-4 justify-content-center">
+                <!-- Product 1 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="menu-card shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&q=80&w=400" alt="Cappuccino">
+                        <h4>Cappuccino</h4>
+                        <div class="specs">Coffee 50% | Milk 50%</div>
+                        <div class="price">$8.50</div>
+                        <button class="btn btn-custom order-btn" data-item="Cappuccino" data-price="8.50">Order Now</button>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="menu-card shadow-sm">
+                        <img src="images/image.png" alt="Chai Latte">
+                        <h4>Chai Latte</h4>
+                        <div class="specs">Coffee 50% | Milk 50%</div>
+                        <div class="price">$8.50</div>
+                        <button class="btn btn-custom order-btn" data-item="Chai Latte" data-price="8.50">Order Now</button>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="menu-card shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&q=80&w=400" alt="Macchiato">
+                        <h4>Macchiato</h4>
+                        <div class="specs">Coffee 50% | Milk 50%</div>
+                        <div class="price">$8.50</div>
+                        <button class="btn btn-custom order-btn" data-item="Macchiato" data-price="8.50">Order Now</button>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="menu-card shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&q=80&w=400" alt="Espresso">
+                        <h4>Espresso</h4>
+                        <div class="specs">Coffee 50% | Milk 50%</div>
+                        <div class="price">$8.50</div>
+                        <button class="btn btn-custom order-btn" data-item="Espresso" data-price="8.50">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="section-padding why-us">
+        <div class="container">
+            <h2 class="text-center discover-title mb-3">Why are we different?</h2>
+            <p class="menu-subtitle">We don't just make your coffee, we make your day!</p>
+            
+            <div class="row g-4 mt-2 justify-content-center">
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card shadow-sm">
+                        <i class="fa-solid fa-seedling feature-icon"></i>
+                        <h5 class="mt-4">Supreme Beans</h5>
+                        <p>Beans that provides great taste</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card shadow-sm">
+                        <i class="fa-solid fa-award feature-icon"></i>
+                        <h5 class="mt-4">High Quality</h5>
+                        <p>We provide the highest quality</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card shadow-sm">
+                        <i class="fa-solid fa-mug-hot feature-icon"></i>
+                        <h5 class="mt-4">Extraordinary</h5>
+                        <p>Coffee like you have never tasted</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card shadow-sm">
+                        <i class="fa-solid fa-hand-holding-dollar feature-icon"></i>
+                        <h5 class="mt-4">Affordable Price</h5>
+                        <p>Our Coffee prices are easy to afford</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-tagline mt-5 text-center">
+                <p>Great ideas start with great coffee. Let's help you achieve that</p>
+                <h3>Get started today.</h3>
+                <button class="btn btn-custom mt-3">Join Us</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="promo-banner">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-7">
+                    <h2>Get a chance to have an<br>Amazing morning</h2>
+                    <p class="mb-4" style="font-size: 1.1rem; max-width: 80%;">We are giving you a one time opportunity to experience a better life with coffee.</p>
+                    <button class="btn btn-custom order-btn" data-item="Special Promo" data-price="4.50">Order Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section class="section-padding" style="background-color: white;">
+        <div class="container">
+            <h2 class="text-center discover-title mb-3">Our coffee perfection feedback</h2>
+            <p class="menu-subtitle">Our customers has amazing things to say about us</p>
+
+            <div class="testimonial-box border border-warning">
+                <div class="nav-arrow left"><i class="fa-solid fa-chevron-left text-white"></i></div>
+                <div class="nav-arrow right"><i class="fa-solid fa-chevron-right text-white"></i></div>
+                <div class="quote-icon">“</div>
+                <p class="testimonial-text mt-3">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.</p>
+                <div class="author-box">
+                    <h5>Jonny Thomas</h5>
+                    <p class="text-muted">Project Manager</p>
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150" alt="Jonny Thomas" class="author-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscribe -->
+    <section class="subscribe-section">
+        <div class="container">
+            <h2>Subscribe to get the Latest News</h2>
+            <p>Don't miss out on our latest news, updates, tips and special offers</p>
+            
+            <form id="subscribeForm" class="search-box p-1">
+                <input type="email" id="emailInput" placeholder="Enter your mail" aria-label="Email" required>
+                <button type="submit" class="btn btn-custom m-1">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 pe-lg-5 mb-5 mb-lg-0">
+                    <h3 class="brand">Bean Scene</h3>
+                    <p style="color: #a0978f; font-size: 0.95rem; line-height: 2;">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
+                    <div class="social-links mt-4">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>About</h5>
+                    <ul>
+                        <li><a href="#">Menu</a></li>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">News & Blogs</a></li>
+                        <li><a href="#">Help & Supports</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#">How we work</a></li>
+                        <li><a href="#">Terms of service</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5>Contact Us</h5>
+                    <ul style="color: #a0978f; line-height: 1.8;">
+                        <li>Akshya Nagar 1st Block 1st Cross,<br>Rammurthy nagar, Bangalore-560016</li>
+                        <li class="mt-3">+1 202-448-2012</li>
+                        <li class="mt-3">beanscene@mail.com</li>
+                        <li class="mt-3">www.beanscene.com</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toastElement = document.getElementById('cartToast');
+            const toast = new bootstrap.Toast(toastElement, { delay: 3000 });
+            const toastMessage = document.getElementById('toastMessage');
+
+            // Handle Order buttons
+            const orderBtns = document.querySelectorAll('.order-btn');
+            orderBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const itemName = e.target.getAttribute('data-item');
+                    // Simulate cart adding delay
+                    setTimeout(() => {
+                        toastElement.classList.remove('bg-danger');
+                        toastElement.classList.add('bg-success');
+                        toastMessage.textContent = itemName + " added to cart successfully!";
+                        toast.show();
+                    }, 200);
+                });
+            });
+
+            // Handle Subscribe form
+            const subscribeForm = document.getElementById('subscribeForm');
+            subscribeForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('emailInput').value;
+
+                // Simulate subscription
+                setTimeout(() => {
+                    toastElement.classList.remove('bg-danger');
+                    toastElement.classList.add('bg-success');
+                    toastMessage.textContent = "Thank you! " + email + " is now subscribed.";
+                    toast.show();
+                    subscribeForm.reset();
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
